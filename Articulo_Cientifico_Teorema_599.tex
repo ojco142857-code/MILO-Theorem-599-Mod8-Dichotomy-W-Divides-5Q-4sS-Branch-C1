@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{4em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+\newcommand{\tablacaption}[1]{\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Dicotom\'ia m\'odulo $8$ para $W \mid 5Q + 4sS$ en la rama $c = 1$}\\[0.45em]
+{\large Teorema \#599 del \'Indice Maestro de MILO}\\[0.3em]
+{\small \path{CuadradosMagicos3x3.Nivel3.dicotomia_mod8_5Q_4S_c1}}\\[0.75em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 30 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+Demostramos y certificamos formalmente en Lean 4.36.0 + Mathlib el Teorema \#599 del \'Indice Maestro de MILO (\path{dicotomia_mod8_5Q_4S_c1}), procedente de \path{FORMAL_N3/AuditoriaSeccion8_11.lean}. Si $W > 0$, $-Q < S < Q$, $s^2 = 1$, $W \equiv Q \equiv S \equiv 1 \pmod{8}$ y $W \mid 5Q + 4sS$, entonces necesariamente $W = 5Q + 4sS$ o bien $W < Q$. La prueba combina la ventana estricta $Q < 5Q + 4sS < 9Q$ con la congruencia del cociente $u \equiv 1 \pmod{8}$, que proh\'ibe todo valor $2 \le u \le 8$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos $3\times 3$ de cuadrados, rama $c = 1$, dicotom\'ia m\'odulo $8$, divisibilidad, Lean 4.
+
+\section{Introducci\'on y alcance del resultado}
+
+En la Secci\'on 8.11 del Proyecto MILO (\path{FORMAL_N3/AuditoriaSeccion8_11.lean}), el estudio de la Posici\'on~I en la rama $c = 1$ del Nivel~3 ($N_3$, $\omega(E) = 3$) para cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos~\cite{Bremner,Cain,RomeYamagishi,AuelSinger}, acopla las cotas estrictas de ordenamiento (Teorema \#598) con la aritm\'etica m\'odulo $8$ de los divisores $W \mid 5Q + 4sS$. El Teorema \#599 establece una dicotom\'ia aguda que elimina toda la franja intermedia $Q \le W < 5Q + 4sS$.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#599 y extensi\'on estructural.}
+\begin{enumerate}
+\item \textbf{(Teorema \#599)} Si $W > 0$, $-Q < S < Q$, $s^2 = 1$, $W \equiv Q \equiv S \equiv 1 \pmod{8}$ y $W \mid 5Q + 4sS$, entonces $W = 5Q + 4sS \lor W < Q$.
+\item \textbf{(Motor 1)} Exclusi\'on directa de la franja intermedia: si adem\'as $Q \le W$, entonces $W = 5Q + 4sS$.
+\item \textbf{(Motor 2)} Testigos positivos de ambas ramas con $(Q, S, s) = (9, 1, 1)$ ($5Q + 4sS = 49$): $W = 49$ y $W = 1 < 9$.
+\item \textbf{(Motor 3)} Ventana entera estricta $Q < 5Q + 4sS < 9Q$ para todo $-Q < S < Q$ y $s \in \{\pm 1\}$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#599 demuestra incondicionalmente la dicotom\'ia $W = 5Q + 4sS \lor W < Q$ bajo las hip\'otesis m\'odulo $8$ de la rama $c = 1$. No cierra por s\'i solo la rama $c = 1$, el cierre global de $N_3$ ni el problema $9/9$ para $\omega(E) \ge 4$.
+
+
+\section{Ventana aritm\'etica $Q < 5Q + 4sS < 9Q$ y salto del cociente m\'odulo $8$}
+
+Dado que $s^2 = 1$ implica $s \in \{1, -1\}$ y se tiene $-Q < S < Q$, en ambos signos vale $-4Q < 4sS < 4Q$. Sumando $5Q$ a los tres miembros resulta la doble desigualdad estricta (Motor~3):
+\[
+Q < 5Q + 4sS < 9Q.
+\]
+Escribiendo $5Q + 4sS = W \cdot u$ con $u \in \Z$, la positividad de $Q$ (deducida de $-Q < S < Q \implies -Q < Q \implies Q > 0$) y de $W$ fuerza $u > 0$. Por otra parte, como $Q \equiv S \equiv 1 \pmod{8}$ y $4s \equiv 4 \pmod{8}$ para $s = \pm 1$, se cumple
+\[
+W \cdot u = 5Q + 4sS \equiv 5 \cdot 1 + 4 \cdot 1 = 9 \equiv 1 \pmod{8}.
+\]
+Puesto que $W \equiv 1 \pmod{8}$, resulta $u \equiv 1 \pmod{8}$. Al ser $u > 0$, las \'unicas posibilidades son $u = 1$ (que da $W = 5Q + 4sS$) o $u \ge 9$ (que da $9W \le W u = 5Q + 4sS < 9Q$, luego $W < Q$).
+
+\begin{center}
+\tablacaption{Tabla 1: Estructura del salto de cociente $u \in \{1\} \cup [9, \infty)$ en el Teorema \#599.}
+\smallskip
+{\footnotesize
+\begin{tabular}{|c|c|c|l|}
+\hline
+Cociente $u$ & $u \bmod 8$ & Relaci\'on con $5Q + 4sS < 9Q$ & Resultado \\
+\hline
+$u = 1$ & $1$ & $W = 5Q + 4sS > Q$ & Rama 1 (igualdad exacta) \\
+$2 \le u \le 8$ & $\neq 1$ & Prohibido por $W \equiv Q \equiv S \equiv 1 \pmod{8}$ & \textbf{Vac\'io} \\
+$u \ge 9$ & $1$ ($9, 17, \dots$) & $9W \le Wu < 9Q \implies W < Q$ & Rama 2 ($W < Q$) \\
+\hline
+\end{tabular}}
+\end{center}
+
+
+
+\section{Ubicaci\'on en el Programa MILO, niveles $N_k$ y arquitectura de las ocho sumas m\'agicas}
+
+Un cuadrado m\'agico $3\times 3$ de cuadrados perfectos estrictamente positivos se escribe mediante nueve enteros positivos dos a dos distintos $z_1, \dots, z_9 \in \Z_{>0}$ con $\gcd(z_1, \dots, z_9) = 1$, dispuestos en una matriz $M = (z_{ij}^2)_{1 \le i, j \le 3}$ cuyas tres filas, tres columnas y dos diagonales suman todas $3E^2$, siendo $E^2$ la entrada central. En coordenadas centradas alrededor de $E^2$, las cuatro parejas sim\'etricas respecto al centro satisfacen simult\'aneamente
+\[
+z_k^2 + z_{10-k}^2 = 2 E^2 \qquad (k = 1, 2, 3, 4),
+\]
+lo cual obliga a que todo factor primo impar de $E$ que divida a diferencias no triviales sea congruente con $1 \pmod{4}$ y gobierna la descomposici\'on en el anillo de enteros gaussianos $\Z[i]$. El Programa MILO estratifica el problema seg\'un $\omega(E)$ (n\'umero de primos distintos $p \equiv 1 \pmod{4}$ del centro): los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados, y el bloque de investigaci\'on actual aborda sistem\'aticamente las ramas, familias infinitas y cajas residuales del Nivel~3 ($N_3$, $\omega(E) = 3$).
+
+\begin{center}
+\tablacaption{Tabla de contexto MILO: Estratificaci\'on del problema $9/9$ estrictamente positivo por niveles $N_k$.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{2.2cm}|p{3.2cm}|p{3.8cm}|p{4.6cm}|}
+\hline
+Nivel MILO & Soporte del centro $E$ & Estado en MILO & Referencias y control \\
+\hline
+Nivel 1 ($N_1$) & $\omega(E) = 1$ ($p \equiv 1 \bmod 4$) & Cerrado formalmente & Sin soluciones $9/9$ primitivas \\
+Nivel 2 ($N_2$) & $\omega(E) = 2$ ($p_1 p_2$) & Cerrado formalmente & Centros testigo $221, 325, 425$ \\
+Nivel 3 ($N_3$) & $\omega(E) = 3$ ($p_1 p_2 p_3$) & Frontera activa (este trabajo) & Ramas $c = 1, 2, 3$ y bloques \\
+Nivel $\ge 4$ & $\omega(E) \ge 4$ & Abierto en $9/9$ & Fuera del alcance de este teorema \\
+\hline
+\end{tabular}}
+\end{center}
+
+Cada teorema certificado en el \'Indice Maestro constituye un eslab\'on verificable e independiente dentro de esta arquitectura, ya sea cerrando una rama de obstrucci\'on local, acotando una caja diof\'antica o auditando un paso algebraico de descenso. Asimismo, toda construcci\'on o criba se contrasta frente al cuadrado m\'agico $7/9$ de referencia (AB1) y a los centros $221$, $325$ y $425$, asegurando que ninguna rotaci\'on, reflexi\'on ni reescalamiento trivial se confunda con un testigo genuino.
+
+En t\'erminos metodol\'ogicos, el flujo de trabajo de MILO exige cuatro garant\'ias concurrentes antes de incorporar un resultado al \'Indice Maestro: (i) declaraci\'on expl\'icita del dominio aritm\'etico ($\Z$, $\N$ o $\Z/m\Z$) y de las condiciones de positividad estricta $+z^2 > 0$, distinci\'on y primitividad; (ii) derivaci\'on algebraica completa sin saltos l\'ogicos ni fuerza bruta ciega; (iii) auditor\'ia independiente en aritm\'etica exacta de Python/SymPy sobre identidades, fronteras y contraejemplos de necesidad; y (iv) certificaci\'on formal en Lean 4.36.0 + Mathlib con cero \texttt{sorry}, cero \texttt{sorryAx}, ausencia de \texttt{native\_decide} y trazabilidad de axiomas mediante \texttt{\#print axioms}.
+
+\medskip
+\noindent\textbf{Deduplicaci\'on por simetr\'ia di\'edrica $D_4$ y criterio de novedad.}
+Dado cualquier cuadrado m\'agico $3\times 3$, el grupo di\'edrico $D_4$ de orden $8$ (cuatro rotaciones y cuatro reflexiones) y los cambios de escala homog\'eneos $z_j \mapsto \lambda z_j$ ($\lambda \in \Z_{>0}$) generan soluciones equivalentes. En MILO, todo candidato se reduce primero por primitividad ($\gcd(z_1, \dots, z_9) = 1$) y se normaliza m\'odulo $D_4$, distinguiendo expl\'icitamente cuadrados perfectos estrictamente positivos ($+z^2 > 0$) de extensiones con signo o gaussianas. Este protocolo evita falsos positivos y garantiza que cada exclusi\'on o cota certificada en $N_3$ act\'ue sobre el espacio genuino de \'orbitas primitivas.
+
+\begin{center}
+\tablacaption{Tabla de axiomas est\'andar: Interpretaci\'on de las salidas de \texttt{\#print axioms} en Lean 4.36.0.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{3.4cm}|p{5.6cm}|p{5.0cm}|}
+\hline
+Axioma en Lean 4 & Significado fundacional & Estatus en MILO \\
+\hline
+\texttt{propext} & Extensionalidad proposicional ($P \leftrightarrow Q \implies P = Q$) & Est\'andar, aceptado \\
+\texttt{Quot.sound} & Correcci\'on de tipos cociente (\texttt{ZMod}, $\Z$) & Est\'andar, aceptado \\
+\texttt{Classical.choice} & Elecci\'on cl\'asica (t\'acticas \texttt{linarith}/\texttt{omega}) & Est\'andar, aceptado \\
+\texttt{sorryAx} / \texttt{ofReduceBool} & Prueba incompleta o \texttt{native\_decide} & \textbf{Prohibido ($0$ ocurrencias)} \\
+\hline
+\end{tabular}}
+\end{center}
+
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib y auditor\'ia SymPy}
+
+La certificaci\'on formal del Teorema \#599 sigue una arquitectura modular en dos capas dise\~nada para maximizar la transparencia y reproducibilidad:
+\begin{enumerate}
+\item \textbf{Extracto puro autocontenido:} el archivo fuente Lean del extracto preserva fielmente las definiciones y el enunciado original de \path{FORMAL_N3/AuditoriaSeccion8_11.lean} (L86--L119), con importaciones focalizadas de Mathlib y compilaci\'on en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}).
+\item \textbf{M\'odulo de puente y motores:} el archivo verificado importa el extracto compilado, expone el puente algebraico directo al Teorema \#599, demuestra los motores estructurales de optimidad, testigos y necesidad de hip\'otesis, ensambla el Teorema Maestro y ejecuta \texttt{\#print axioms} sobre cada declaraci\'on.
+\item \textbf{Auditor\'ia independiente en SymPy:} todas las identidades simb\'olicas, factorizaciones, residuos modulares, testigos y contraejemplos han sido recalculados en aritm\'etica exacta de Python/SymPy de forma independiente a Lean 4.
+\end{enumerate}
+
+La compilaci\'on en serie confirm\'o \texttt{EXIT\_CODE = 0} en ambos archivos, cero ocurrencias de \texttt{sorry} y \texttt{sorryAx}, ausencia absoluta de \texttt{native\_decide} y dependencia exclusiva de los axiomas est\'andar de Lean 4 (\texttt{propext}, \texttt{Quot.sound} y, cuando intervienen t\'acticas cl\'asicas, \texttt{Classical.choice}).
+
+\begin{center}
+\tablacaption{Tabla final: Correspondencia formal en Lean 4.36.0 + Mathlib para el Teorema \#599.}
+\smallskip
+{\scriptsize
+\begin{tabular}{|p{6.1cm}|p{5.0cm}|p{3.1cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico & Axiomas (\texttt{\#print axioms}) \\
+\hline
+\path{teorema_599_dicotomia_mod8_5Q_4S_c1} & Puente directo al Teorema \#599 & Est\'andar (ver log) \\
+\path{motor1_exclusion_franja_intermedia} & $Q \le W \implies W = 5Q + 4sS$ & Est\'andar (ver log) \\
+\path{motor2_testigos_ambas_ramas} & Testigos $W=49$ y $W=1$ ($Q=9$) & Est\'andar (ver log) \\
+\path{motor3_ventana_estricta} & Ventana $Q < 5Q + 4sS < 9Q$ & Est\'andar (ver log) \\
+\path{teorema_maestro_599} & Conjunci\'on maestra del Teorema \#599 & Est\'andar (ver log) \\
+\hline
+\end{tabular}}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica 88 (1999), 289--297.
+\bibitem{Cain} A. J. Cain, \emph{Nine squares in a $3\times 3$ magic square}, notas de investigaci\'on y s\'intesis del problema cl\'asico.
+\bibitem{RomeYamagishi} N. Rome y S. Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, 2024.
+\bibitem{AuelSinger} A. Auel y N. Singer, \emph{Arithmetic geometry of magic squares of squares}, 2024.
+\bibitem{MILOsrc} G. A. Rojas Avil\'es, \emph{Fuente formal en MILO: \path{FORMAL_N3/AuditoriaSeccion8_11.lean} (L86--L119)}, Honda, Tolima, 2026.
+\bibitem{MILOdemo} G. A. Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#599 de MILO}, documento adjunto, 30 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — 206_Teorema_599_Dicotomia_Mod8_5Q_4S_C1
+Fecha local: 2026-12-30 (Honda, Tolima, Colombia)
+LEAN_NUM_THREADS=1 | lean -j 1
+Teorema599DicotomiaMod85Q4SC1.lean EXIT_CODE=0
+Teorema599DicotomiaMod85Q4SC1Verificado.lean EXIT_CODE=0
+sorry: 0 | sorryAx: 0 | native_decide: 0
+
+=== Salida de #print axioms (Teorema599DicotomiaMod85Q4SC1Verificado.lean) ===
+'Teorema599DicotomiaMod85Q4SC1Verificado.teorema_599_dicotomia_mod8_5Q_4S_c1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema599DicotomiaMod85Q4SC1Verificado.motor1_exclusion_franja_intermedia' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema599DicotomiaMod85Q4SC1Verificado.motor2_testigos_ambas_ramas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema599DicotomiaMod85Q4SC1Verificado.motor3_ventana_estricta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Teorema599DicotomiaMod85Q4SC1Verificado.teorema_maestro_599' depends on axioms: [propext, Classical.choice, Quot.sound]
